@@ -92,11 +92,30 @@ body {
   }
 }
 
+/* Architecture explorer: the active path glows in the selected backend's accent; wires carry a moving dash. */
+.arch-node {
+  transition: border-color 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
+}
+.arch-node[data-on] {
+  border-color: var(--arch-accent);
+  border-style: solid;
+  background: var(--color-raised);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--arch-accent) 35%, transparent),
+    0 0 24px -6px color-mix(in srgb, var(--arch-accent) 55%, transparent);
+}
+@keyframes wire-down { to { stroke-dashoffset: -8; } }
+@keyframes wire-up { to { stroke-dashoffset: 8; } }
+.wire-on { stroke-dasharray: 4 4; }
+.wire-down { animation: wire-down 500ms linear infinite; }
+.wire-up { animation: wire-up 500ms linear infinite; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .die-draw,
   .lane,
-  .lane-packets {
+  .lane-packets,
+  .wire-on {
     animation: none;
   }
+  .arch-node { transition: none; }
 }
