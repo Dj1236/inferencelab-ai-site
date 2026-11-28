@@ -3,6 +3,7 @@
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { extname, join, normalize, resolve } from "node:path";
+import { brotliCompressSync } from "node:zlib";
 
 const root = resolve(process.argv[2] ?? "out");
 const port = Number(process.argv[3] ?? 4173);
@@ -25,7 +26,12 @@ createServer(async (req, res) => {
   try {
     if ((await stat(file)).isDirectory()) file = join(file, "index.html");
     const body = await readFile(file);
-    res.writeHead(200, { "content-type": types[extname(file)] ?? "application/octet-stream" }).end(body);
+    const type = types[extname(file)] ?? "application/octet-stream";
+    // Compress text like the production host does, so local Lighthouse runs measure realistic transfer sizes.
+    if (/text|javascript|json|svg/.test(type) && /\bbr\b/.test(req.headers["accept-encoding"] ?? "")) {
+      return res.writeHead(200, { "content-type": type, "content-encoding": "br" }).end(brotliCompressSync(body));
+    }
+    res.writeHead(200, { "content-type": type }).end(body);
   } catch {
     const notFound = await readFile(join(root, "404.html")).catch(() => "");
     res.writeHead(404, { "content-type": "text/html; charset=utf-8" }).end(notFound);

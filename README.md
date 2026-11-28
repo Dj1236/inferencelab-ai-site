@@ -38,3 +38,26 @@ npm run typecheck && npm run lint && npm test && npm run build && npm run scan:p
 ```
 
 `npm run build` writes a static export to `out/`. There is no server, API or database.
+
+## Source test rerun
+
+`data/rerun.json` records a separate rerun of the source project's own test suites, made for this
+site from a clean copy of the `v1.0.0` tag with the fake runtime. The page shows it next to, never
+in place of, the test counts the source project documents.
+
+## Page
+
+Hero (compute die driven by measured decode rates), overview, architecture explorer, benchmark
+laboratory with methodology, quantization explorer, reliability and the five documented limitations,
+verified figures and stacks, milestone journey. Every chart has a data table and a provenance line
+(run, configuration, evidence status, data SHA-256, generation time).
+
+## Checks
+
+```bash
+npm run build && npm run test:e2e   # Playwright + axe (WCAG 2.2 AA) at 360, 768 and 1280 px
+npm run preview                     # serves out/ on http://127.0.0.1:4173 with brotli, like the host
+```
+
+`scripts/serve-static.mjs` compresses text responses so local Lighthouse runs measure realistic
+transfer sizes.
