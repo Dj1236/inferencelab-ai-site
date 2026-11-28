@@ -118,3 +118,15 @@ describe("privacy scan", () => {
     expect(scan("github.com/someone/inferencelab-ai-site 1913 20261124", { hexAllow: new Set() })).toEqual([]);
   });
 });
+
+import rerun from "../../data/rerun.json";
+
+describe("rerun record", () => {
+  it("is kept separate from documented figures and has no failures", () => {
+    expect(rerun.release).toBe(data.release);
+    for (const s of rerun.suites) expect(s.failed).toBe(0);
+    const documented = data.project_facts.map((f) => f.id);
+    expect(rerun.suites.filter((s) => documented.includes(s.id)).length).toBeGreaterThan(0);
+    expect(JSON.stringify(data)).not.toContain("rerun");
+  });
+});

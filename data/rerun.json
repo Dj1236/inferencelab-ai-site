@@ -1,0 +1,13 @@
+{
+  "release": "v1.0.0",
+  "date": "2026-11-28",
+  "method": "Source test suites rerun for this website from a clean copy of the v1.0.0 tag, so the private repository was not touched. Fake runtime only, as in the source project's CI; no model was loaded.",
+  "environment": { "machine": "Apple M5", "python": "3.12.14", "node": "26.5.0" },
+  "suites": [
+    { "id": "backend_tests", "label": "Backend tests (pytest)", "command": "uv run pytest -q --cov", "passed": 251, "failed": 0, "coverage_percent": 96, "note": "Real-model tests are excluded by the project's default marker." },
+    { "id": "frontend_typecheck", "label": "Dashboard typecheck", "command": "npm run typecheck", "passed": null, "failed": 0, "result": "pass" },
+    { "id": "frontend_lint", "label": "Dashboard lint", "command": "npm run lint", "passed": null, "failed": 0, "result": "pass" },
+    { "id": "frontend_unit_tests", "label": "Dashboard unit tests (Vitest)", "command": "npm test", "passed": 22, "failed": 0 },
+    { "id": "playwright_tests", "label": "Dashboard browser tests (Playwright, axe)", "command": "npm run test:e2e", "passed": 13, "failed": 0, "note": "Against the fake backend the source project starts." }
+  ]
+}

@@ -1,12 +1,21 @@
 import pkg from "../../package.json";
+import rerun from "../../data/rerun.json";
 import { Section } from "@/components/Section";
 import { data, reportedRun } from "@/lib/data";
 import { fmtInt, projectFact } from "@/lib/derive";
 
 const kindNote: Record<string, string> = {
-  documented: "Documented in the source project at v1.0.0. Not rerun for this site.",
-  counted_in_source: "Counted from the source test files at v1.0.0. Not rerun for this site.",
+  documented: "Documented in the source project at v1.0.0.",
+  counted_in_source: "Counted from the source test files at v1.0.0.",
 };
+
+/** Independent rerun for this site, kept apart from the documented figure it checks. */
+function rerunNote(id: string) {
+  const s = rerun.suites.find((x) => x.id === id);
+  if (!s) return undefined;
+  const cov = "coverage_percent" in s ? `, ${s.coverage_percent}% coverage` : "";
+  return `Rerun for this site on ${rerun.date}: ${s.passed} passed, ${s.failed} failed${cov}.`;
+}
 
 // Inference engine stack as recorded in the source project (not derivable from public files).
 const engine = [
@@ -43,10 +52,10 @@ const site = [
 export function Metrics() {
   const smoke = data.reliability.real_model_smoke;
   const figures = [
-    { value: fmtInt(projectFact("backend_tests").value), label: "backend tests", note: kindNote.documented },
-    { value: `${projectFact("backend_branch_coverage_percent").value}%`, label: "backend branch coverage", note: kindNote.documented },
-    { value: String(projectFact("frontend_unit_tests").value), label: "dashboard unit tests", note: kindNote.counted_in_source },
-    { value: String(projectFact("playwright_tests").value), label: "browser tests with axe", note: kindNote.documented },
+    { value: fmtInt(projectFact("backend_tests").value), label: "backend tests", note: kindNote.documented, rerun: rerunNote("backend_tests") },
+    { value: `${projectFact("backend_branch_coverage_percent").value}%`, label: "backend branch coverage", note: kindNote.documented, rerun: rerunNote("backend_tests") },
+    { value: String(projectFact("frontend_unit_tests").value), label: "dashboard unit tests", note: kindNote.counted_in_source, rerun: rerunNote("frontend_unit_tests") },
+    { value: String(projectFact("playwright_tests").value), label: "browser tests with axe", note: kindNote.documented, rerun: rerunNote("playwright_tests") },
     ...smoke.map((s) => ({
       value: `${s.checks_passed}/${s.checks_total}`,
       label: `real-model checks, ${s.runtime === "mlx" ? "MLX" : "llama.cpp"}`,
@@ -64,7 +73,7 @@ export function Metrics() {
     <Section
       id="metrics"
       title="Verified figures and the technology behind them"
-      intro="Each figure states where it comes from. Test counts are documented by the source project and have not been rerun for this site; real-model and benchmark figures come from committed evidence."
+      intro="Each figure states where it comes from. Test counts are documented by the source project; the line beneath each is an independent rerun of that suite for this site, from a clean copy of the v1.0.0 tag with the fake runtime. Real-model and benchmark figures come from committed evidence."
     >
       <ul className="grid grid-cols-1 border-t border-line sm:grid-cols-2 lg:grid-cols-4">
         {figures.map((f) => (
@@ -72,6 +81,7 @@ export function Metrics() {
             <span className="block font-mono text-[2rem] leading-none tracking-[-0.02em]">{f.value}</span>
             <span className="mt-3 block font-medium">{f.label}</span>
             <span className="mt-1 block text-sm leading-snug text-muted">{f.note}</span>
+            {"rerun" in f && f.rerun && <span className="mt-1.5 block text-sm leading-snug text-text">{f.rerun}</span>}
           </li>
         ))}
       </ul>
