@@ -10,8 +10,10 @@
     "data:generate": "PYTHONDONTWRITEBYTECODE=1 uv run --frozen --no-sync --project \"${INFERENCELAB_SRC:?set INFERENCELAB_SRC to the source checkout}/backend\" python scripts/generate_data.py",
     "data:verify": "npm run data:generate -- --check",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "vitest run",
-    "scan:public": "node scripts/scan-public.mjs out data"
+    "test": "vitest run src",
+    "scan:public": "node scripts/scan-public.mjs out data",
+    "test:e2e": "playwright test",
+    "preview": "node scripts/serve-static.mjs out 4173"
   },
   "dependencies": {
     "next": "16.4.6",
@@ -19,6 +21,8 @@
     "react-dom": "19.3.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.1",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
