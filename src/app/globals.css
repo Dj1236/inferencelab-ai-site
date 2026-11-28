@@ -1,17 +1,19 @@
 @import "tailwindcss";
 
-/* Dark only: graphite surfaces, electric blue + cyan accents, restrained violet. */
+/* Dark only. Graphite surfaces; cyan = MLX, blue = llama.cpp (accents carry meaning);
+   violet is reserved for release/identity marks; amber only for incomplete/caveat states. */
 @theme {
-  --color-bg: #0b0d10;
-  --color-surface: #12151a;
-  --color-raised: #181c22;
-  --color-line: #232831;
-  --color-text: #e6e8eb;
-  --color-muted: #9aa3ae;
-  --color-blue: #3b82f6;
-  --color-cyan: #22d3ee;
-  --color-violet: #8b5cf6;
-  --color-amber: #f59e0b;
+  --color-bg: #0d1014;
+  --color-surface: #14181d;
+  --color-raised: #1a1f26;
+  --color-line: #262c34;
+  --color-line-strong: #3a424d;
+  --color-text: #e7eaee;
+  --color-muted: #9ba4af;
+  --color-blue: #4c8dff;
+  --color-cyan: #2bd4e8;
+  --color-violet: #9277f5;
+  --color-amber: #e9a23b;
   --font-sans: var(--font-inter);
   --font-mono: var(--font-jetbrains-mono);
 }
@@ -20,7 +22,81 @@
   color-scheme: dark;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+}
+
 body {
   background: var(--color-bg);
   color: var(--color-text);
+  font-feature-settings: "cv11", "ss01";
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* Technical grid behind the hero, fading out so it never competes with content. */
+.grid-field {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 85% 75% at 65% 35%, black 25%, transparent 75%);
+}
+
+/* Compute die: the one orchestrated load moment (outline draws, then lanes light up),
+   then packets stream at measured rates. */
+@keyframes die-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes lane-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes lane-flow {
+  from { transform: translateX(0); }
+  to { transform: translateX(var(--gap)); }
+}
+.die-draw {
+  stroke-dasharray: 1;
+  animation: die-draw 900ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+.lane {
+  animation: lane-in 450ms ease-out both;
+  animation-delay: calc(650ms + var(--i) * 90ms);
+}
+.lane-packets {
+  animation: lane-flow var(--dur) linear infinite;
+}
+[data-paused] .lane-packets {
+  animation-play-state: paused;
+}
+
+/* Section entrance: scroll-driven where supported, no JavaScript; content is visible without it. */
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 30%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .die-draw,
+  .lane,
+  .lane-packets {
+    animation: none;
+  }
 }
