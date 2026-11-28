@@ -76,7 +76,7 @@ export function Metrics() {
         ))}
       </ul>
 
-      <div className="mt-20 grid gap-14 lg:grid-cols-2 lg:gap-16">
+      <div className="mt-20 grid gap-14 lg:grid-cols-2 [&>*]:min-w-0 lg:gap-16">
         <div>
           <h3 className="text-xl font-semibold">Inference engine</h3>
           <p className="mt-2 text-muted">What the private v1.0.0 project is built with.</p>
