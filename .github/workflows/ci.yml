@@ -1,0 +1,27 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      # Data integrity + evidence invariants + privacy (the private source repo is not available here;
+      # full regeneration is `npm run data:verify`, run locally against the source checkout).
+      - run: npm test
+      - run: npm run build
+      - run: npm run scan:public
