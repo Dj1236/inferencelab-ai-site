@@ -61,3 +61,19 @@ npm run preview                     # serves out/ on http://127.0.0.1:4173 with 
 
 `scripts/serve-static.mjs` compresses text responses so local Lighthouse runs measure realistic
 transfer sizes.
+
+## Licensing
+
+- **Website source code** (everything in this repository except `data/`): MIT, see
+  [`LICENSE`](LICENSE). The licence covers this website only.
+- **Not covered:** the private InferenceLab AI engine and its source, which are not in this
+  repository and are not licensed here; the model weights; and any third-party material.
+- **Benchmark evidence in `data/`:** generated summaries of measurements made with the
+  InferenceLab AI v1.0.0 release. They are published here so the figures on the site can be
+  checked, and may be quoted or cited with attribution to InferenceLab AI v1.0.0, run 348c59.
+  They are not placed under the MIT licence.
+- **Third-party material keeps its own terms.** Model names refer to Qwen2.5 models from their
+  publishers (licensed by them, Apache-2.0 according to the configurations measured). MLX,
+  llama.cpp, Next.js, React and the other dependencies are under their own licences. Inter and
+  JetBrains Mono are under the SIL Open Font License 1.1 and are bundled into the build by
+  `next/font`. Product names are used only to identify what was measured.
