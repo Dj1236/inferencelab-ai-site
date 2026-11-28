@@ -1,27 +1,54 @@
-// S1 placeholder: proves the static export renders from generated data only.
-// The designed sections replace this in S3+.
-import { data, reportedRun } from "@/lib/data";
-import { dataSha256 } from "@/lib/data-hash";
+import { Cta } from "@/components/Cta";
+import { Hero } from "@/components/hero/Hero";
+import { Journey } from "@/components/Journey";
+import { Metrics } from "@/components/Metrics";
+import { Overview } from "@/components/Overview";
+import { Pending } from "@/components/Section";
+import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 
 export default function Home() {
   return (
-    <main className="mx-auto max-w-3xl px-4 py-20">
-      <h1 className="text-3xl font-semibold tracking-tight">InferenceLab AI</h1>
-      <p className="mt-2 text-muted">Site in development. Data provenance:</p>
-      <dl className="mt-8 grid grid-cols-[max-content_1fr] gap-x-6 gap-y-2 font-mono text-sm">
-        <dt className="text-muted">Release</dt>
-        <dd>{data.release}</dd>
-        <dt className="text-muted">Source run</dt>
-        <dd>{reportedRun.run_id}</dd>
-        <dt className="text-muted">Evidence status</dt>
-        <dd>{reportedRun.evidence_validity}</dd>
-        <dt className="text-muted">Samples</dt>
-        <dd>{reportedRun.sample_count.toLocaleString("en-US")}</dd>
-        <dt className="text-muted">Data SHA-256</dt>
-        <dd className="break-all">{dataSha256}</dd>
-        <dt className="text-muted">Generated</dt>
-        <dd>{data.generated_at}</dd>
-      </dl>
-    </main>
+    <>
+      <SiteHeader />
+      <main id="content">
+        <Hero />
+        <Overview />
+        <Pending
+          id="architecture"
+          title="How a request moves through the system"
+          intro="From the client through authentication, validation and a bounded queue to MLX or a supervised llama.cpp process, and back as a stream."
+          milestone="S4"
+        />
+        <Pending
+          id="benchmarks"
+          title="Benchmark laboratory"
+          intro="Latency, decode and prefill, cold starts, concurrency and quality from the single reportable run, with run validity and configuration completeness shown alongside."
+          milestone="S5"
+        >
+          <div id="methodology" className="mt-10 scroll-mt-20">
+            <h3 className="text-xl font-semibold">Methodology</h3>
+            <p className="mt-2 max-w-[62ch] text-muted">
+              How runs are executed, validated and selected for reporting. Built in milestone S5.
+            </p>
+          </div>
+        </Pending>
+        <Pending
+          id="quantization"
+          title="Quantization explorer"
+          intro="The four measured formats: MLX 4-bit and 8-bit, GGUF Q4_K_M and Q8_0."
+          milestone="S5"
+        />
+        <Pending
+          id="reliability"
+          title="Reliability engineering and measured limits"
+          intro="Process supervision, bounded execution, cancellation, crash detection and evidence validity, with the measured limitations stated plainly."
+          milestone="S6"
+        />
+        <Metrics />
+        <Journey />
+        <Cta />
+      </main>
+      <SiteFooter />
+    </>
   );
 }
