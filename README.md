@@ -69,8 +69,10 @@ transfer sizes.
 - **Not covered:** the private InferenceLab AI engine and its source, which are not in this
   repository and are not licensed here; the model weights; and any third-party material.
 - **Benchmark evidence in `data/`:** generated summaries of measurements made with the
-  InferenceLab AI v1.0.0 release. They are published here so the figures on the site can be
-  checked, and may be quoted or cited with attribution to InferenceLab AI v1.0.0, run 348c59.
+  InferenceLab AI v1.0.0 release, licensed under
+  [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+  You may share and adapt them, including commercially, if you give credit to
+  "InferenceLab AI v1.0.0, run 348c59", link to the licence and say if you changed anything.
   They are not placed under the MIT licence.
 - **Third-party material keeps its own terms.** Model names refer to Qwen2.5 models from their
   publishers (licensed by them, Apache-2.0 according to the configurations measured). MLX,
