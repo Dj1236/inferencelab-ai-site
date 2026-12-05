@@ -5,6 +5,8 @@ benchmarking project (MLX and Metal-accelerated llama.cpp on a single Apple M5).
 project itself is private; this repository contains only the website and a curated, generated
 summary of its committed evidence.
 
+Live site: <https://inferencelab-ai-site.vercel.app> (Vercel Hobby, static export).
+
 ## Data
 
 The site reads exactly one data file, `data/benchmarks.json`, plus its digest
